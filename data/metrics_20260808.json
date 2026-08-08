@@ -1,0 +1,63 @@
+{
+  "_note": "合成数据，非真实业务指标 —— 学习型 Demo",
+  "HY": {
+    "credit_apply": {
+      "qps": 3200, "avg_response_ms": 180, "p99_response_ms": 2500,
+      "timeout_rate": 0.035, "error_rate": 0.002,
+      "thread_pool_active": 22, "thread_pool_max": 25,
+      "cpu_usage": 0.78, "global_pool_active": 12, "global_pool_max": 50
+    },
+    "loan_apply": {
+      "qps": 2800, "avg_response_ms": 150, "p99_response_ms": 1200,
+      "timeout_rate": 0.012, "error_rate": 0.001,
+      "thread_pool_active": 18, "thread_pool_max": 25,
+      "cpu_usage": 0.72, "global_pool_active": 8, "global_pool_max": 50
+    },
+    "withhold_apply": {
+      "qps": 2100, "avg_response_ms": 95, "p99_response_ms": 600,
+      "timeout_rate": 0.005, "error_rate": 0.000,
+      "thread_pool_active": 10, "thread_pool_max": 25,
+      "cpu_usage": 0.55, "global_pool_active": 3, "global_pool_max": 50
+    },
+    "repay_notify": {
+      "qps": 1800, "avg_response_ms": 80, "p99_response_ms": 400,
+      "timeout_rate": 0.002, "error_rate": 0.000,
+      "thread_pool_active": 8, "thread_pool_max": 25,
+      "cpu_usage": 0.42, "global_pool_active": 2, "global_pool_max": 50
+    }
+  },
+  "YT": {
+    "credit_apply": {
+      "qps": 1500, "avg_response_ms": 220, "p99_response_ms": 1800,
+      "timeout_rate": 0.018, "error_rate": 0.001,
+      "thread_pool_active": 12, "thread_pool_max": 25,
+      "cpu_usage": 0.60, "global_pool_active": 5, "global_pool_max": 50
+    },
+    "loan_apply": {
+      "qps": 1200, "avg_response_ms": 190, "p99_response_ms": 1100,
+      "timeout_rate": 0.010, "error_rate": 0.000,
+      "thread_pool_active": 9, "thread_pool_max": 25,
+      "cpu_usage": 0.52, "global_pool_active": 3, "global_pool_max": 50
+    },
+    "loan_callback": {
+      "qps": 1100, "avg_response_ms": 310, "p99_response_ms": 4200,
+      "timeout_rate": 0.045, "error_rate": 0.003,
+      "thread_pool_active": 14, "thread_pool_max": 25,
+      "cpu_usage": 0.65, "global_pool_active": 10, "global_pool_max": 50
+    }
+  },
+  "HF": {
+    "credit_apply": {
+      "qps": 400, "avg_response_ms": 850, "p99_response_ms": 6800,
+      "timeout_rate": 0.082, "error_rate": 0.006,
+      "thread_pool_active": 5, "thread_pool_max": 25,
+      "cpu_usage": 0.38, "global_pool_active": 1, "global_pool_max": 50
+    },
+    "repay_notify": {
+      "qps": 320, "avg_response_ms": 620, "p99_response_ms": 5200,
+      "timeout_rate": 0.055, "error_rate": 0.004,
+      "thread_pool_active": 4, "thread_pool_max": 25,
+      "cpu_usage": 0.32, "global_pool_active": 1, "global_pool_max": 50
+    }
+  }
+}

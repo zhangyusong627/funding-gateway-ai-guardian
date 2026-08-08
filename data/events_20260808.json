@@ -1,0 +1,50 @@
+{
+  "_note": "合成数据，非真实业务事件 —— 学习型 Demo",
+  "events": [
+    {
+      "id": "E001",
+      "type": "接口超时",
+      "institution": "HY",
+      "interface": "credit_apply",
+      "time": "2026-08-08T10:15:00",
+      "duration_min": 15,
+      "description": "恒誉授信接口连续超时，P99 响应时间从 800ms 飙升至 2500ms，影响授信业务 15 分钟"
+    },
+    {
+      "id": "E002",
+      "type": "线程池耗尽",
+      "institution": "HY",
+      "interface": "credit_apply",
+      "time": "2026-08-08T10:18:00",
+      "duration_min": 3,
+      "description": "恒誉授信接口 CQRS 线程池 active=25/25 耗尽，触发全局备用池，部分请求排队超时后被限流拒绝"
+    },
+    {
+      "id": "E003",
+      "type": "异常率超标",
+      "institution": "HF",
+      "interface": "credit_apply",
+      "time": "2026-08-07T14:30:00",
+      "duration_min": 45,
+      "description": "衡丰授信接口异常率 6%，远超正常水平（通常 < 0.5%），经排查为资方侧服务降级"
+    },
+    {
+      "id": "E004",
+      "type": "限流拒绝",
+      "institution": "YT",
+      "interface": "loan_callback",
+      "time": "2026-08-06T16:00:00",
+      "duration_min": 8,
+      "description": "云腾用信回调 QPS 超限，Sentinel 触发限流，约 200 笔回调请求被拒绝，需手动对账补推"
+    },
+    {
+      "id": "E005",
+      "type": "长时超时",
+      "institution": "HF",
+      "interface": "repay_notify",
+      "time": "2026-08-06T09:00:00",
+      "duration_min": 25,
+      "description": "衡丰还款通知接口 P99 响应 5200ms，持续 25 分钟未恢复，期间还款状态同步延迟"
+    }
+  ]
+}

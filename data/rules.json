@@ -1,0 +1,57 @@
+{
+  "_note": "合成数据，非真实业务规则 —— 学习型 Demo。规则分两类：触发类（供模型决策参考）与校验类（先行拦截）",
+  "trigger": [
+    {
+      "rule_id": "R001",
+      "scope": {"institution": "*", "interface": "*"},
+      "condition": "qps 超过资方接口约定阈值 且 timeout_rate > 3%",
+      "suggest_action": "下调该接口 QPS 上限",
+      "suggest_params": "下调幅度建议 10-20%，优先保障核心接口",
+      "priority": "高"
+    },
+    {
+      "rule_id": "R002",
+      "scope": {"institution": "*", "interface": "*"},
+      "condition": "p99_response_ms 持续超过 3000ms 达 10 分钟以上",
+      "suggest_action": "上调该接口超时阈值，或触发熔断降级",
+      "suggest_params": "超时阈值建议上调至当前 P99 的 1.2 倍；若持续恶化则熔断该接口，切换备用链路",
+      "priority": "高"
+    },
+    {
+      "rule_id": "R003",
+      "scope": {"institution": "*", "interface": "*"},
+      "condition": "thread_pool_active 超过最大线程数 80%（即 > 20/25）",
+      "suggest_action": "建议扩容该资方 CQRS 线程池",
+      "suggest_params": "建议将最大线程数从 25 临时上调至 30；同时检查全局备用池水位",
+      "priority": "中"
+    },
+    {
+      "rule_id": "R004",
+      "scope": {"institution": "*", "interface": "*"},
+      "condition": "一台资方多接口（≥ 3 个）同时触发 R001 或 R002",
+      "suggest_action": "建议对整机进行限流或降级",
+      "suggest_params": "全局 QPS 限流至当前 70%，优先保障还款/代扣等关键链路",
+      "priority": "最高"
+    }
+  ],
+  "check": [
+    {
+      "rule_id": "R101",
+      "condition": "调整幅度超出安全区间（如 QPS 上调或下调超过 50%）",
+      "result": "拦截",
+      "reason": "调整幅度过大，可能引发连锁风险，需人工特别审批并提供详细依据"
+    },
+    {
+      "rule_id": "R102",
+      "condition": "目标资方正处于熔断保护期 或 历史 30 分钟内发生过重大异常",
+      "result": "拦截",
+      "reason": "熔断期内不宜调整参数，需待恢复后重新评估"
+    },
+    {
+      "rule_id": "R103",
+      "condition": "涉及敏感参数（如风控阈值、资金链路参数、分润配置）",
+      "result": "拦截",
+      "reason": "敏感参数禁止由 Agent 自动建议调整，必须由对应领域负责人人工决策"
+    }
+  ]
+}
